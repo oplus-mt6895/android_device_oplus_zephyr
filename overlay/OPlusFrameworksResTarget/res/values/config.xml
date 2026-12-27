@@ -126,6 +126,23 @@
         <item>259</item>  <!-- Brilliant, RenderIntent[259], PQModeId[11] -->
     </integer-array>
 
+    <!-- Map vendor color modes (256/258/259) to SRGB (7) composition color space so
+         SurfaceFlinger always matches HWC cust_pq_21641_boe.xml and iris_configs.xml
+         entries even when wide-gamut layers are visible. Keep 0 mapped to DEFAULT (0)
+         so switching back from a vendor mode clears forceOutputColorMode. -->
+    <integer-array name="config_displayCompositionColorModes">
+        <item>0</item>
+        <item>256</item>
+        <item>258</item>
+        <item>259</item>
+    </integer-array>
+    <integer-array name="config_displayCompositionColorSpaces">
+        <item>0</item> <!-- Display.COLOR_MODE_DEFAULT -->
+        <item>7</item> <!-- Display.COLOR_MODE_SRGB -->
+        <item>7</item> <!-- Display.COLOR_MODE_SRGB -->
+        <item>7</item> <!-- Display.COLOR_MODE_SRGB -->
+    </integer-array>
+
     <!-- The properties of a UDFPS sensor in pixels, in the order listed below: -->
     <integer-array name="config_udfps_sensor_props" translatable="false" >
         <item>540</item>  <!-- <item>sensorLocationX</item> -->
