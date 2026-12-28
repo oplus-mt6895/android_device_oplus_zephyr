@@ -160,7 +160,7 @@ TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 TARGET_BOARD_PLATFORM := mt6895
 
 # Power
-TARGET_POWER_LIBPERFMGR_MODE_EXTENSION_LIB := //hardware/oplus:libperfmgr-ext-oplus
+TARGET_POWER_LIBPERFMGR_MODE_EXTENSION_LIB := //hardware/oplus:power-ext-oplus
 BOARD_HAS_MTK_HARDWARE := true
 
 # Recovery
