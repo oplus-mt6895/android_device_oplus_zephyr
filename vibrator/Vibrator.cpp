@@ -19,13 +19,14 @@
 
 #include "aac_vibra_function.h"
 
-#define RICHTAP_LIGHT_STRENGTH 69
-#define RICHTAP_MEDIUM_STRENGTH 89
-#define RICHTAP_STRONG_STRENGTH 99
+#define RICHTAP_TICK_STRENGTH 69
+#define RICHTAP_LIGHT_STRENGTH 80
+#define RICHTAP_MEDIUM_STRENGTH 99
+#define RICHTAP_STRONG_STRENGTH 100
 
 #define RICHTAP_EFFECT_CLICK 4096
 #define RICHTAP_EFFECT_DOUBLE_CLICK 4097
-#define RICHTAP_EFFECT_TICK 4098
+#define RICHTAP_EFFECT_HEAVY 4098
 
 #define COMPOSE_DELAY_MAX_MS 1000
 #define COMPOSE_SIZE_MAX 100
@@ -55,18 +56,27 @@ namespace android {
 namespace hardware {
 namespace vibrator {
 
+static int32_t playPrebaked(uint32_t effectId, int32_t strength) {
+    int32_t ret = aac_vibra_looper_prebaked_effect(effectId, strength);
+    if (ret == 0) {
+        aac_vibra_looper_stopPerformHe();
+        ret = aac_vibra_looper_prebaked_effect(effectId, strength);
+    }
+    return ret;
+}
+
 static bool primitiveToEffectId(CompositePrimitive primitive, uint32_t* effectId) {
     switch (primitive) {
         case CompositePrimitive::CLICK:
-        case CompositePrimitive::THUD:
         case CompositePrimitive::QUICK_RISE:
-        case CompositePrimitive::SLOW_RISE:
         case CompositePrimitive::QUICK_FALL:
-            *effectId = RICHTAP_EFFECT_CLICK;
-            return true;
         case CompositePrimitive::LIGHT_TICK:
         case CompositePrimitive::LOW_TICK:
-            *effectId = RICHTAP_EFFECT_TICK;
+            *effectId = RICHTAP_EFFECT_CLICK;
+            return true;
+        case CompositePrimitive::THUD:
+        case CompositePrimitive::SLOW_RISE:
+            *effectId = RICHTAP_EFFECT_HEAVY;
             return true;
         default:
             return false;
@@ -116,6 +126,10 @@ ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
     cancelCompose();
 
     int32_t ret = aac_vibra_looper_on(timeoutMs);
+    if (ret == 0 && timeoutMs > 0) {
+        aac_vibra_looper_stopPerformHe();
+        ret = aac_vibra_looper_on(timeoutMs);
+    }
     if (ret < 0) {
         ALOGE("AAC on failed: %d\n", ret);
         return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
@@ -138,24 +152,6 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength es,
     uint32_t effectId;
     int32_t strength;
 
-    switch (effect) {
-        case Effect::CLICK:
-        case Effect::THUD:
-        case Effect::POP:
-        case Effect::HEAVY_CLICK:
-            effectId = RICHTAP_EFFECT_CLICK;
-            break;
-        case Effect::DOUBLE_CLICK:
-            effectId = RICHTAP_EFFECT_DOUBLE_CLICK;
-            break;
-        case Effect::TICK:
-        case Effect::TEXTURE_TICK:
-            effectId = RICHTAP_EFFECT_TICK;
-            break;
-        default:
-            return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-    }
-
     switch (es) {
         case EffectStrength::LIGHT:
             strength = RICHTAP_LIGHT_STRENGTH;
@@ -170,12 +166,33 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength es,
             return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
     }
 
+    switch (effect) {
+        case Effect::CLICK:
+        case Effect::POP:
+            effectId = RICHTAP_EFFECT_CLICK;
+            break;
+        case Effect::HEAVY_CLICK:
+        case Effect::THUD:
+            effectId = RICHTAP_EFFECT_HEAVY;
+            break;
+        case Effect::DOUBLE_CLICK:
+            effectId = RICHTAP_EFFECT_DOUBLE_CLICK;
+            break;
+        case Effect::TICK:
+        case Effect::TEXTURE_TICK:
+            effectId = RICHTAP_EFFECT_CLICK;
+            strength = std::min(strength, RICHTAP_TICK_STRENGTH);
+            break;
+        default:
+            return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+    }
+
     cancelCompose();
 
     if (sLastMode == MODE_STREAM)
         aac_vibra_setAmplitude(0xFF);
 
-    int32_t ret = aac_vibra_looper_prebaked_effect(effectId, strength);
+    int32_t ret = playPrebaked(effectId, strength);
     if (ret < 0) {
         ALOGE("AAC perform failed: %d\n", ret);
         return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
@@ -244,16 +261,16 @@ ndk::ScopedAStatus Vibrator::getPrimitiveDuration(CompositePrimitive primitive,
         case CompositePrimitive::NOOP:
             *durationMs = 0;
             return ndk::ScopedAStatus::ok();
-        case CompositePrimitive::CLICK:
         case CompositePrimitive::THUD:
-        case CompositePrimitive::QUICK_RISE:
         case CompositePrimitive::SLOW_RISE:
-        case CompositePrimitive::QUICK_FALL:
-            *durationMs = 20;
+            *durationMs = 28;
             return ndk::ScopedAStatus::ok();
+        case CompositePrimitive::CLICK:
+        case CompositePrimitive::QUICK_RISE:
+        case CompositePrimitive::QUICK_FALL:
         case CompositePrimitive::LIGHT_TICK:
         case CompositePrimitive::LOW_TICK:
-            *durationMs = 12;
+            *durationMs = 11;
             return ndk::ScopedAStatus::ok();
         default:
             return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
@@ -319,7 +336,7 @@ ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composi
 
             int32_t strength = std::clamp(
                     static_cast<int32_t>(std::lround(entry.scale * 100.0f)), 1, 100);
-            int32_t durationMs = aac_vibra_looper_prebaked_effect(effectId, strength);
+            int32_t durationMs = playPrebaked(effectId, strength);
             if (durationMs < 0) {
                 ALOGE("AAC compose effect %" PRIu32 " failed: %d\n", effectId, durationMs);
                 break;
