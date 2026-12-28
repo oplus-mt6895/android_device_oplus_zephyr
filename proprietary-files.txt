@@ -484,7 +484,6 @@ odm/lib64/mt6895/imx766_mipi_raw_21861_tuning.so;SYMLINK=odm/lib64/imx766_mipi_r
 odm/lib64/mt6895/s5k3p9sp_mipi_raw_21861_IdxMgr.so;SYMLINK=odm/lib64/s5k3p9sp_mipi_raw_21861_IdxMgr.so
 odm/lib64/mt6895/s5k3p9sp_mipi_raw_21861_tuning.so;SYMLINK=odm/lib64/s5k3p9sp_mipi_raw_21861_tuning.so
 odm/lib64/vendor.oplus.hardware.cameraextension-V1-ndk_platform.so;MODULE_SUFFIX=_odm
-odm/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk_platform.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.orms@1.0.so
 odm/lib64/vendor.oplus.hardware.sendextcamcmd-V2-ndk_platform.so;MODULE_SUFFIX=_odm
 vendor/bin/hw/mt6895/camerahalserver;SYMLINK=vendor/bin/hw/camerahalserver
@@ -842,8 +841,6 @@ vendor/lib64/vendor.mediatek.hardware.camera.isphal@1.0.so
 vendor/lib64/vendor.mediatek.hardware.camera.isphal@1.1.so
 vendor/lib64/vendor.mediatek.hardware.camera.postproc@1.0.so
 vendor/lib64/vendor.mediatek.hardware.camera.security@1.0.so
-vendor/lib64/vendor.oplus.hardware.cameraextension-V1-ndk_platform.so
-vendor/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.sendextcamcmd-V2-ndk_platform.so
 
 # Lisaa + Pickle
@@ -976,7 +973,6 @@ vendor/lib64/mt6895/libaalservice.so;SYMLINK=vendor/lib64/libaalservice.so
 # Display (CWB)
 vendor/etc/vintf/manifest/manifest_oplus_cwb.xml
 vendor/lib64/libcwb_mtk_hidl.so
-vendor/lib64/vendor.oplus.hardware.cwb@1.0.so
 
 # Display (Mediatek)
 vendor/bin/hw/mt6895/android.hardware.graphics.allocator@4.0-service-mediatek.mt6895;SYMLINK=vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek
@@ -993,7 +989,6 @@ vendor/lib64/mt6895/libmtk_drvb.so;SYMLINK=vendor/lib64/libmtk_drvb.so
 vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so
 
 # Display (PanelChaplin)
-odm/lib64/vendor.oplus.hardware.displaypanelfeature@1.0.so
 vendor/lib64/libPanelChaplin_wrapper.so
 vendor/lib64/vendor.display.PanelChaplin@1.0.so
 
@@ -1036,7 +1031,6 @@ vendor/lib64/vendor.mediatek.hardware.pq@2.6.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.7.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.8.so
 vendor/lib64/vendor.mediatek.hardware.pq@2.9.so
-vendor/lib64/vendor.oplus.hardware.display.MixLut3D-V1-ndk_platform.so
 
 # Display (Pixelworks Iris)
 odm/bin/hw/vendor.pixelworks.hardware.feature.irisfeature-service
@@ -1186,7 +1180,6 @@ odm/lib64/anc.hal.so
 odm/lib64/hw/fingerprint.goodix_G3.default.so
 odm/lib64/libgf_hal_G3.so
 odm/lib64/vendor.oplus.hardware.biometrics.fingerprint@2.1.so;MODULE_SUFFIX=_odm
-odm/lib64/vendor.oplus.hardware.commondcs-V1-ndk_platform.so
 
 # GNSS
 vendor/bin/hw/android.hardware.gnss-service.mediatek
@@ -1444,7 +1437,6 @@ odm/lib64/vendor.oplus.hardware.olc2-V2-ndk_platform.so
 # Osense
 odm/lib64/libosenseaidlhalclient.so
 odm/lib64/libosensehalclient.so
-odm/lib64/vendor.oplus.hardware.osense.client-V1-ndk_platform.so
 odm/lib64/vendor.oplus.hardware.osense.client@1.0.so
 
 # Power
@@ -1453,7 +1445,6 @@ odm/lib64/vendor.oplus.hardware.urcc-V1-ndk_platform.so
 vendor/etc/init/bootperf.rc
 vendor/lib64/vendor.mediatek.hardware.power@1.1.so
 vendor/lib64/vendor.mediatek.hardware.power@2.0.so
-vendor/lib64/vendor.oplus.hardware.performance-V1-ndk_platform.so
 
 # Radio
 odm/etc/ecc_list.xml
@@ -1531,7 +1522,6 @@ vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
 vendor/lib64/vendor.oplus.hardware.appradioaidl-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.camera_rfi-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.communicationcenter-V1-ndk_platform.so
-vendor/lib64/vendor.oplus.hardware.radio-V2-ndk_platform.so
 
 # Sensors
 odm/bin/hw/vendor-oplus-hardware-oplusSensor-V1-service
