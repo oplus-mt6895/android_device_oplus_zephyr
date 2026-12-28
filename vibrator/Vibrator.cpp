@@ -5,24 +5,28 @@
 
 #include "Vibrator.h"
 
+#include <cerrno>
 #include <cutils/properties.h>
+#include <fcntl.h>
 #include <inttypes.h>
 #include <log/log.h>
+#include <sys/ioctl.h>
 
-#include <algorithm>
-#include <chrono>
 #include <cmath>
-#include <condition_variable>
 #include <mutex>
 #include <thread>
 #include <unistd.h>
+#include <vector>
 
 #include "aac_vibra_function.h"
 
-#define RICHTAP_TICK_STRENGTH 69
+#define RICHTAP_TICK_STRENGTH 75
 #define RICHTAP_LIGHT_STRENGTH 80
 #define RICHTAP_MEDIUM_STRENGTH 99
 #define RICHTAP_STRONG_STRENGTH 100
+
+#define RICHTAP_GAIN_DEFAULT 0x80    // Keep for on() (long alerts/ringtones)
+#define RICHTAP_GAIN_UNIVERSAL 0xA0  // +25% sharp tap (0x98 / 0x8C / 0x80 fallbacks)
 
 #define RICHTAP_EFFECT_CLICK 4096
 #define RICHTAP_EFFECT_DOUBLE_CLICK 4097
@@ -30,6 +34,11 @@
 
 #define COMPOSE_DELAY_MAX_MS 1000
 #define COMPOSE_SIZE_MAX 100
+
+#define RICHTAP_DEVICE_PATH "/dev/awinic_haptic"
+#define RICHTAP_IOCTL_GROUP 0x52
+#define RICHTAP_SETTING_GAIN _IO(RICHTAP_IOCTL_GROUP, 0x05)
+#define RICHTAP_GET_F0 _IO(RICHTAP_IOCTL_GROUP, 0x11)
 
 enum vibrationMode {
     MODE_NONE,
@@ -39,16 +48,52 @@ enum vibrationMode {
 };
 
 static vibrationMode sLastMode = MODE_NONE;
-static std::mutex sComposeMutex;
-static std::condition_variable sComposeCv;
-static uint64_t sComposeSeq = 0;
 
-static void cancelCompose() {
-    {
-        std::lock_guard<std::mutex> lock(sComposeMutex);
-        ++sComposeSeq;
+static std::mutex sDirectMutex;
+static int sDirectFd = -1;
+static uint32_t sF0DeciHz = 1695;
+
+static bool ensureDirectDeviceLocked() {
+    if (sDirectFd >= 0) {
+        return true;
     }
-    sComposeCv.notify_all();
+
+    int fd = open(RICHTAP_DEVICE_PATH, O_RDWR | O_CLOEXEC);
+    if (fd < 0) {
+        ALOGE("Failed to open %s: %d", RICHTAP_DEVICE_PATH, errno);
+        return false;
+    }
+
+    uint32_t f0 = 0;
+    if (ioctl(fd, RICHTAP_GET_F0, &f0) == 0 && f0 >= 1000 && f0 <= 3000) {
+        sF0DeciHz = f0;
+    }
+
+    sDirectFd = fd;
+    return true;
+}
+
+static void setDirectGain(uint8_t gain) {
+    std::lock_guard<std::mutex> lock(sDirectMutex);
+    if (ensureDirectDeviceLocked()) {
+        ioctl(sDirectFd, RICHTAP_SETTING_GAIN, gain);
+    }
+}
+
+static int32_t playSharpClick(uint8_t hwGain) {
+    setDirectGain(hwGain);
+    if (sLastMode == MODE_STREAM) {
+        aac_vibra_setAmplitude(0xFF);
+    }
+    int32_t ret = aac_vibra_looper_prebaked_effect(RICHTAP_EFFECT_CLICK, RICHTAP_MEDIUM_STRENGTH);
+    if (ret == 0) {
+        aac_vibra_looper_stopPerformHe();
+        ret = aac_vibra_looper_prebaked_effect(RICHTAP_EFFECT_CLICK, RICHTAP_MEDIUM_STRENGTH);
+    }
+    if (ret >= 0) {
+        sLastMode = MODE_PREBAKED;
+    }
+    return ret;
 }
 
 namespace aidl {
@@ -56,27 +101,23 @@ namespace android {
 namespace hardware {
 namespace vibrator {
 
-static int32_t playPrebaked(uint32_t effectId, int32_t strength) {
-    int32_t ret = aac_vibra_looper_prebaked_effect(effectId, strength);
-    if (ret == 0) {
-        aac_vibra_looper_stopPerformHe();
-        ret = aac_vibra_looper_prebaked_effect(effectId, strength);
-    }
-    return ret;
-}
-
-static bool primitiveToEffectId(CompositePrimitive primitive, uint32_t* effectId) {
+static bool primitiveDuration(CompositePrimitive primitive, int32_t* durationMs) {
     switch (primitive) {
+        case CompositePrimitive::NOOP:
+            *durationMs = 0;
+            return true;
+        case CompositePrimitive::THUD:
+            *durationMs = 18;
+            return true;
+        case CompositePrimitive::SLOW_RISE:
+            *durationMs = 28;
+            return true;
         case CompositePrimitive::CLICK:
         case CompositePrimitive::QUICK_RISE:
         case CompositePrimitive::QUICK_FALL:
         case CompositePrimitive::LIGHT_TICK:
         case CompositePrimitive::LOW_TICK:
-            *effectId = RICHTAP_EFFECT_CLICK;
-            return true;
-        case CompositePrimitive::THUD:
-        case CompositePrimitive::SLOW_RISE:
-            *effectId = RICHTAP_EFFECT_HEAVY;
+            *durationMs = 11;
             return true;
         default:
             return false;
@@ -105,14 +146,9 @@ ndk::ScopedAStatus Vibrator::getCapabilities(int32_t* _aidl_return) {
 }
 
 ndk::ScopedAStatus Vibrator::off() {
-    cancelCompose();
+    aac_vibra_looper_stopPerformHe();
 
-    bool ret = aac_vibra_looper_stopPerformHe();
-
-    if (ret)
-        ALOGW("No HE effects to stop!");
-
-    ret = aac_vibra_off();
+    int32_t ret = aac_vibra_off();
     if (ret) {
         ALOGE("AAC off failed: %d\n", ret);
         return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
@@ -123,13 +159,9 @@ ndk::ScopedAStatus Vibrator::off() {
 
 ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
                                 const std::shared_ptr<IVibratorCallback>& callback) {
-    cancelCompose();
+    setDirectGain(RICHTAP_GAIN_DEFAULT);
 
     int32_t ret = aac_vibra_looper_on(timeoutMs);
-    if (ret == 0 && timeoutMs > 0) {
-        aac_vibra_looper_stopPerformHe();
-        ret = aac_vibra_looper_on(timeoutMs);
-    }
     if (ret < 0) {
         ALOGE("AAC on failed: %d\n", ret);
         return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
@@ -149,18 +181,10 @@ ndk::ScopedAStatus Vibrator::on(int32_t timeoutMs,
 ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength es,
                                      const std::shared_ptr<IVibratorCallback>& callback,
                                      int32_t* _aidl_return) {
-    uint32_t effectId;
-    int32_t strength;
-
     switch (es) {
         case EffectStrength::LIGHT:
-            strength = RICHTAP_LIGHT_STRENGTH;
-            break;
         case EffectStrength::MEDIUM:
-            strength = RICHTAP_MEDIUM_STRENGTH;
-            break;
         case EffectStrength::STRONG:
-            strength = RICHTAP_STRONG_STRENGTH;
             break;
         default:
             return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
@@ -169,30 +193,17 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength es,
     switch (effect) {
         case Effect::CLICK:
         case Effect::POP:
-            effectId = RICHTAP_EFFECT_CLICK;
-            break;
         case Effect::HEAVY_CLICK:
         case Effect::THUD:
-            effectId = RICHTAP_EFFECT_HEAVY;
-            break;
         case Effect::DOUBLE_CLICK:
-            effectId = RICHTAP_EFFECT_DOUBLE_CLICK;
-            break;
         case Effect::TICK:
         case Effect::TEXTURE_TICK:
-            effectId = RICHTAP_EFFECT_CLICK;
-            strength = std::min(strength, RICHTAP_TICK_STRENGTH);
             break;
         default:
             return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
     }
 
-    cancelCompose();
-
-    if (sLastMode == MODE_STREAM)
-        aac_vibra_setAmplitude(0xFF);
-
-    int32_t ret = playPrebaked(effectId, strength);
+    int32_t ret = playSharpClick(RICHTAP_GAIN_UNIVERSAL);
     if (ret < 0) {
         ALOGE("AAC perform failed: %d\n", ret);
         return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
@@ -206,8 +217,6 @@ ndk::ScopedAStatus Vibrator::perform(Effect effect, EffectStrength es,
     }
 
     *_aidl_return = ret;
-
-    sLastMode = MODE_PREBAKED;
     return ndk::ScopedAStatus::ok();
 }
 
@@ -257,24 +266,10 @@ ndk::ScopedAStatus Vibrator::getSupportedPrimitives(
 
 ndk::ScopedAStatus Vibrator::getPrimitiveDuration(CompositePrimitive primitive,
                                                   int32_t* durationMs) {
-    switch (primitive) {
-        case CompositePrimitive::NOOP:
-            *durationMs = 0;
-            return ndk::ScopedAStatus::ok();
-        case CompositePrimitive::THUD:
-        case CompositePrimitive::SLOW_RISE:
-            *durationMs = 28;
-            return ndk::ScopedAStatus::ok();
-        case CompositePrimitive::CLICK:
-        case CompositePrimitive::QUICK_RISE:
-        case CompositePrimitive::QUICK_FALL:
-        case CompositePrimitive::LIGHT_TICK:
-        case CompositePrimitive::LOW_TICK:
-            *durationMs = 11;
-            return ndk::ScopedAStatus::ok();
-        default:
-            return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
+    if (!primitiveDuration(primitive, durationMs)) {
+        return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
     }
+    return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composite,
@@ -290,71 +285,44 @@ ndk::ScopedAStatus Vibrator::compose(const std::vector<CompositeEffect>& composi
         if (!std::isfinite(entry.scale) || entry.scale < 0.0f || entry.scale > 1.0f) {
             return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_ILLEGAL_ARGUMENT));
         }
-        if (entry.primitive != CompositePrimitive::NOOP) {
-            uint32_t effectId = 0;
-            if (!primitiveToEffectId(entry.primitive, &effectId)) {
-                return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
-            }
+        int32_t durationMs = 0;
+        if (!primitiveDuration(entry.primitive, &durationMs)) {
+            return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_UNSUPPORTED_OPERATION));
         }
     }
 
-    uint64_t seq;
-    {
-        std::lock_guard<std::mutex> lock(sComposeMutex);
-        seq = ++sComposeSeq;
-    }
-    sComposeCv.notify_all();
-
-    if (sLastMode == MODE_STREAM)
-        aac_vibra_setAmplitude(0xFF);
-
-    sLastMode = MODE_PREBAKED;
-
-    std::thread([composite, callback, seq] {
-        for (const auto& entry : composite) {
-            if (entry.delayMs > 0) {
-                std::unique_lock<std::mutex> lock(sComposeMutex);
-                if (sComposeCv.wait_for(lock, std::chrono::milliseconds(entry.delayMs),
-                                        [seq] { return sComposeSeq != seq; })) {
-                    break;
-                }
-            } else {
-                std::lock_guard<std::mutex> lock(sComposeMutex);
-                if (sComposeSeq != seq) {
-                    break;
-                }
-            }
-
-            if (entry.primitive == CompositePrimitive::NOOP) {
-                continue;
-            }
-
-            uint32_t effectId = 0;
-            if (!primitiveToEffectId(entry.primitive, &effectId)) {
-                break;
-            }
-
-            int32_t strength = std::clamp(
-                    static_cast<int32_t>(std::lround(entry.scale * 100.0f)), 1, 100);
-            int32_t durationMs = playPrebaked(effectId, strength);
-            if (durationMs < 0) {
-                ALOGE("AAC compose effect %" PRIu32 " failed: %d\n", effectId, durationMs);
-                break;
-            }
-
-            if (durationMs > 0) {
-                std::unique_lock<std::mutex> lock(sComposeMutex);
-                if (sComposeCv.wait_for(lock, std::chrono::milliseconds(durationMs),
-                                        [seq] { return sComposeSeq != seq; })) {
-                    break;
-                }
-            }
+    size_t activeCount = 0;
+    bool allLowTick = true;
+    for (const auto& entry : composite) {
+        if (entry.primitive == CompositePrimitive::NOOP || entry.scale <= 0.0f) {
+            continue;
         }
-
+        ++activeCount;
+        if (entry.primitive != CompositePrimitive::LOW_TICK) {
+            allLowTick = false;
+        }
+    }
+    // Suppress NOOP/zero-scale requests and Circle to Search / nav-bar LOW_TICK ramps (size >= 2)
+    // while keeping standalone LOW_TICK(0.60) release ticks sharp.
+    if (activeCount == 0 || (composite.size() >= 2 && allLowTick)) {
         if (callback != nullptr) {
-            callback->onComplete();
+            std::thread([callback] { callback->onComplete(); }).detach();
         }
-    }).detach();
+        return ndk::ScopedAStatus::ok();
+    }
+
+    int32_t ret = playSharpClick(RICHTAP_GAIN_UNIVERSAL);
+    if (ret < 0) {
+        ALOGE("AAC compose failed: %d\n", ret);
+        return ndk::ScopedAStatus(AStatus_fromExceptionCode(EX_SERVICE_SPECIFIC));
+    }
+
+    if (callback != nullptr) {
+        std::thread([callback, ret] {
+            usleep(ret * 1000);
+            callback->onComplete();
+        }).detach();
+    }
 
     return ndk::ScopedAStatus::ok();
 }
