@@ -62,6 +62,5 @@
 /dev/tcm_hbp0                                                                u:object_r:oplus_touchdaemon_device:s0
 
 # Vibrator
-/dev/awinic_haptic                                                    u:object_r:aac_richtap_device:s0
-/vendor/bin/hw/android\.hardware\.vibrator\.service\.oplus-richtap    u:object_r:hal_vibrator_default_exec:s0
-/vendor/bin/hw/vendor.qti.hardware.vibrator.service                   u:object_r:hal_vibrator_default_exec:s0
+/dev/awinic_haptic                                                     u:object_r:aac_richtap_device:s0
+/vendor/bin/hw/android\.hardware\.vibrator\.service\.zephyr-richtap    u:object_r:hal_vibrator_default_exec:s0
