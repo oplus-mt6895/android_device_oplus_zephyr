@@ -11,6 +11,6 @@
         android:isStatic="true"
         android:priority="350"
         android:targetPackage="com.android.providers.settings"
-        android:requiredSystemPropertyName="ro.boot.prjname"
-        android:requiredSystemPropertyValue="216E5" />
+        android:requiredSystemPropertyName="ro.oplus.battery_watt"
+        android:requiredSystemPropertyValue="150w" />
 </manifest>

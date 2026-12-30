@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="android.overlay.oplus.w80">
+
+    <application android:hasCode="false" />
+    <overlay
+        android:isStatic="true"
+        android:priority="360"
+        android:targetPackage="android"
+        android:requiredSystemPropertyName="ro.oplus.battery_watt"
+        android:requiredSystemPropertyValue="80w" />
+</manifest>

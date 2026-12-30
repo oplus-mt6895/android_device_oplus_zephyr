@@ -119,6 +119,43 @@ on property:ro.boot.prjname=*
     # Radio
     setprop ro.product.hw ${ro.boot.prjname}
 
+# Battery variant (80W = 5000 mAh, 150W = 4500 mAh)
+on property:ro.boot.prjname=21641
+    setprop ro.oplus.battery_watt 80w
+
+on property:ro.boot.prjname=216BE
+    setprop ro.oplus.battery_watt 80w
+
+on property:ro.boot.prjname=216BF
+    setprop ro.oplus.battery_watt 80w
+
+on property:ro.boot.prjname=21863
+    setprop ro.oplus.battery_watt 80w
+
+on property:ro.boot.prjname=21642
+    setprop ro.oplus.battery_watt 150w
+
+on property:ro.boot.prjname=21649
+    setprop ro.oplus.battery_watt 150w
+
+on property:ro.boot.prjname=216C6
+    setprop ro.oplus.battery_watt 150w
+
+on property:ro.boot.prjname=216C7
+    setprop ro.oplus.battery_watt 150w
+
+on property:ro.boot.prjname=216E5
+    setprop ro.oplus.battery_watt 150w
+
+on property:ro.boot.prjname=216E6
+    setprop ro.oplus.battery_watt 150w
+
+on property:ro.boot.prjname=21861
+    setprop ro.oplus.battery_watt 150w
+
+on property:ro.boot.prjname=21862
+    setprop ro.oplus.battery_watt 150w
+
 on property:sys.boot_completed=1
     # USB
     write /sys/devices/virtual/oplus_chg/usb/otg_switch 1
