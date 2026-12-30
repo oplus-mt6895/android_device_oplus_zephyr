@@ -1,5 +1,8 @@
+hal_client_domain(hal_audio_default, vendor_hal_oplus_performance)
+
 r_dir_file(hal_audio_default, vendor_proc_oplus_version)
 set_prop(hal_audio_default, system_oplus_audio_prop)
 set_prop(hal_audio_default, vendor_audio_tuning_prop)
+get_prop(hal_audio_default, boot_status_prop)
 
 allow hal_audio_default persist_data_file:dir search;
