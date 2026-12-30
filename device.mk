@@ -237,10 +237,12 @@ PRODUCT_COPY_FILES += \
 
 # Overlays
 PRODUCT_PACKAGES += \
+    OPlusFrameworksRes80w \
     OPlusFrameworksResTarget \
     OPlusNfcResTarget \
     OPlusSettingsProviderRes150w \
     OPlusSettingsProviderRes80w \
+    OPlusSettingsRes150w \
     OPlusSettingsResTarget \
     OPlusSystemUIResTarget \
     OPlusTetheringConfigResTarget \
