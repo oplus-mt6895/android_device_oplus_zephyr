@@ -441,7 +441,8 @@ vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.1.so
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2.so
 
 # Camera
-odm/etc/camera/CameraHWConfiguration.config
+# Pinned with GT Neo 3 (21641) 4K60 tuning
+odm/etc/camera/CameraHWConfiguration.config|68ed0738ffa184e398dfd94df65bcad50396c6e2
 odm/etc/camera/anc_cl_kernel.cache
 odm/etc/camera/fb_default
 odm/etc/camera/fwk_config.json
