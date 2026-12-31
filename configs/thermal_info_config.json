@@ -1,96 +1,234 @@
 {
     "Sensors": [
         {
-            "Name": "CPU",
+            "Name": "soc_max",
             "Type": "CPU",
-            "ZoneName": "soc_max",
+            "SendCallback": true,
             "HotThreshold": [
                 "NAN",
                 "NAN",
-                "NAN",
+                78.0,
                 85.0,
-                90.0,
+                92.0,
                 100.0,
-                117.0
+                115.0
+            ],
+            "HotHysteresis": [
+                0.0,
+                0.0,
+                4.0,
+                4.0,
+                4.0,
+                4.0,
+                0.0
             ],
             "VrThreshold": "85.0",
-            "Multiplier": 0.001
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "thermal-cpufreq-0",
+                    "LimitInfo": [0, 0, 0, 3, 7, 13, 23]
+                },
+                {
+                    "CdevRequest": "thermal-cpufreq-1",
+                    "LimitInfo": [0, 0, 4, 10, 16, 21, 28]
+                },
+                {
+                    "CdevRequest": "thermal-cpufreq-2",
+                    "LimitInfo": [0, 0, 7, 14, 18, 23, 28]
+                }
+            ]
         },
         {
-            "Name": "GPU",
+            "Name": "gpu1",
             "Type": "GPU",
-            "ZoneName": "soc_max",
+            "SendCallback": true,
             "HotThreshold": [
                 "NAN",
                 "NAN",
-                "NAN",
-                85.0,
+                75.0,
+                82.0,
                 90.0,
-                100.0,
-                117.0
+                98.0,
+                115.0
             ],
-            "VrThreshold": "85.0",
-            "Multiplier": 0.001
+            "HotHysteresis": [
+                0.0,
+                0.0,
+                4.0,
+                4.0,
+                4.0,
+                4.0,
+                0.0
+            ],
+            "VrThreshold": "82.0",
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "thermal-devfreq-0",
+                    "LimitInfo": [0, 0, 1, 2, 3, 4, 5]
+                }
+            ]
         },
         {
             "Name": "battery",
             "Type": "BATTERY",
+            "SendCallback": true,
             "HotThreshold": [
                 "NAN",
                 "NAN",
-                "NAN",
-                50.0,
-                55.0,
-                59.0,
-                90.0
+                42.0,
+                45.0,
+                48.0,
+                52.0,
+                60.0
             ],
-            "VrThreshold": "50.0",
-            "Multiplier": 0.001
+            "HotHysteresis": [
+                0.0,
+                0.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                0.0
+            ],
+            "VrThreshold": "48.0",
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "charger-cooler",
+                    "LimitInfo": [0, 0, 2, 4, 6, 8, 8]
+                }
+            ]
         },
         {
             "Name": "ap_ntc",
             "Type": "SKIN",
+            "SendCallback": true,
             "HotThreshold": [
                 "NAN",
-                "NAN",
-                "NAN",
-                47.0,
-                60.0,
-                65.0,
-                80.0
+                42.0,
+                45.0,
+                49.0,
+                54.0,
+                58.0,
+                70.0
             ],
-            "VrThreshold": "47.0",
-            "Multiplier": 0.001
+            "HotHysteresis": [
+                0.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                2.0,
+                0.0
+            ],
+            "VrThreshold": "49.0",
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "thermal-cpufreq-0",
+                    "LimitInfo": [0, 0, 2, 4, 7, 13, 23]
+                },
+                {
+                    "CdevRequest": "thermal-cpufreq-1",
+                    "LimitInfo": [0, 0, 4, 11, 16, 21, 28]
+                },
+                {
+                    "CdevRequest": "thermal-cpufreq-2",
+                    "LimitInfo": [0, 4, 10, 15, 19, 23, 28]
+                },
+                {
+                    "CdevRequest": "thermal-devfreq-0",
+                    "LimitInfo": [0, 0, 1, 2, 3, 4, 5]
+                },
+                {
+                    "CdevRequest": "charger-cooler",
+                    "LimitInfo": [0, 0, 0, 2, 4, 6, 8]
+                }
+            ]
         },
         {
             "Name": "ltepa_ntc",
             "Type": "POWER_AMPLIFIER",
+            "SendCallback": true,
             "HotThreshold": [
                 "NAN",
                 "NAN",
                 "NAN",
-                68.0,
-                90.0,
-                100.0,
-                110.0
+                65.0,
+                75.0,
+                85.0,
+                100.0
+            ],
+            "HotHysteresis": [
+                0.0,
+                0.0,
+                0.0,
+                3.0,
+                3.0,
+                3.0,
+                0.0
             ],
             "VrThreshold": "68.0",
-            "Multiplier": 0.001
+            "Multiplier": 0.001,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "tx-pwr-pa1",
+                    "LimitInfo": [0, 0, 0, 1, 2, 3, 3]
+                },
+                {
+                    "CdevRequest": "mutt-pa1",
+                    "LimitInfo": [0, 0, 0, 2, 5, 9, 9]
+                }
+            ]
         },
         {
             "Name": "nrpa_ntc",
             "Type": "POWER_AMPLIFIER",
+            "SendCallback": true,
             "HotThreshold": [
                 "NAN",
                 "NAN",
                 "NAN",
-                68.0,
-                90.0,
-                100.0,
-                110.0
+                65.0,
+                75.0,
+                85.0,
+                100.0
+            ],
+            "HotHysteresis": [
+                0.0,
+                0.0,
+                0.0,
+                3.0,
+                3.0,
+                3.0,
+                0.0
             ],
             "VrThreshold": "68.0",
-            "Multiplier": 0.001
+            "Multiplier": 0.001,
+            "BindedCdevInfo": [
+                {
+                    "CdevRequest": "tx-pwr-pa2",
+                    "LimitInfo": [0, 0, 0, 1, 2, 3, 3]
+                },
+                {
+                    "CdevRequest": "mutt-pa2",
+                    "LimitInfo": [0, 0, 0, 2, 5, 9, 9]
+                },
+                {
+                    "CdevRequest": "scg-off-pa2",
+                    "LimitInfo": [0, 0, 0, 0, 1, 1, 1]
+                }
+            ]
         },
         {
             "Name": "NPU",
@@ -103,10 +241,21 @@
                 85.0,
                 90.0,
                 100.0,
-                117.0
+                115.0
+            ],
+            "HotHysteresis": [
+                0.0,
+                0.0,
+                0.0,
+                4.0,
+                4.0,
+                4.0,
+                0.0
             ],
             "VrThreshold": "NAN",
-            "Multiplier": 0.001
+            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 2000
         }
     ],
     "CoolingDevices": [
@@ -119,8 +268,16 @@
             "Type": "CPU"
         },
         {
+            "Name": "thermal-cpufreq-2",
+            "Type": "CPU"
+        },
+        {
             "Name": "thermal-devfreq-0",
             "Type": "GPU"
+        },
+        {
+            "Name": "charger-cooler",
+            "Type": "BATTERY"
         },
         {
             "Name": "mutt-pa1",

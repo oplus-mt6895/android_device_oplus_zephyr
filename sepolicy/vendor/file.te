@@ -26,6 +26,7 @@ type vendor_proc_tee_bind_core, fs_type, proc_type;
 
 # Oplus
 type vendor_proc_oplus_version, fs_type, proc_type;
+type vendor_proc_fqm, fs_type, proc_type;
 
 # Region
 type vendor_proc_oplus_region, fs_type, proc_type;
