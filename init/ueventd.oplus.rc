@@ -14,4 +14,4 @@ subsystem adf
 /dev/block/sdc6   0660   root     system
 
 # Wifi
-firmware_directories /odm/etc/wifi/
+firmware_directories /odm/etc/wifi/ /odm/firmware/
