@@ -367,19 +367,19 @@
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
       "Duration": 80,
-      "Value": "1000000"
+      "Value": "1100000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
       "Duration": 80,
-      "Value": "700000"
+      "Value": "900000"
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "CPUPrimeClusterMinFreq",
+      "Node": "MemFreq",
       "Duration": 80,
-      "Value": "700000"
+      "Value": "2133000000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -391,37 +391,37 @@
       "PowerHint": "INTERACTION",
       "Node": "UclampTAMin",
       "Duration": 80,
-      "Value": "10"
+      "Value": "20"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 350,
-      "Value": "1400000"
+      "Duration": 300,
+      "Value": "1500000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 350,
+      "Duration": 300,
       "Value": "1800000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUPrimeClusterMinFreq",
-      "Duration": 350,
+      "Duration": 300,
       "Value": "1800000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "MemFreq",
-      "Duration": 350,
-      "Value": "3200000000"
+      "Duration": 300,
+      "Value": "4266000000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "UclampTAMin",
-      "Duration": 350,
-      "Value": "40"
+      "Duration": 300,
+      "Value": "60"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
