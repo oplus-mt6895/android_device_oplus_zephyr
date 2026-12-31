@@ -159,6 +159,3 @@ on property:ro.boot.prjname=21862
 on property:sys.boot_completed=1
     # USB
     write /sys/devices/virtual/oplus_chg/usb/otg_switch 1
-
-    # Enable suspend to RAM
-    write /sys/power/mem_sleep "deep"

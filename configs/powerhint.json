@@ -15,6 +15,7 @@
         "800000000",
         "0"
       ],
+      "DefaultIndex": 9,
       "ResetOnInit": true,
       "Comments": [
         "It is userspace gov, powerhal will have exclusive and direct control of the freq"
@@ -69,47 +70,7 @@
       "ResetOnInit": true,
       "DefaultIndex": 0,
       "Comments": [
-        "[-1] normal",
-        "[0] freq: 852000, volt: 67500, vsram: 75000, posdiv: 2, vaging: 0, power: 1691",
-        "[1] freq: 845000, volt: 66875, vsram: 75000, posdiv: 2, vaging: 0, power: 1638",
-        "[2] freq: 837000, volt: 66875, vsram: 75000, posdiv: 2, vaging: 0, power: 1622",
-        "[3] freq: 830000, volt: 66250, vsram: 75000, posdiv: 2, vaging: 0, power: 1570",
-        "[4] freq: 822000, volt: 66250, vsram: 75000, posdiv: 2, vaging: 0, power: 1554",
-        "[5] freq: 815000, volt: 65625, vsram: 75000, posdiv: 2, vaging: 0, power: 1520",
-        "[6] freq: 807000, volt: 65625, vsram: 75000, posdiv: 2, vaging: 0, power: 1504",
-        "[7] freq: 800000, volt: 65000, vsram: 75000, posdiv: 2, vaging: 0, power: 1455",
-        "[8] freq: 773000, volt: 65000, vsram: 75000, posdiv: 2, vaging: 0, power: 1410",
-        "[9] freq: 747000, volt: 65000, vsram: 75000, posdiv: 2, vaging: 0, power: 1364",
-        "[10] freq: 721000, volt: 65000, vsram: 75000, posdiv: 2, vaging: 0, power: 1319",
-        "[11] freq: 695000, volt: 64375, vsram: 75000, posdiv: 2, vaging: 0, power: 1230",
-        "[12] freq: 668000, volt: 64375, vsram: 75000, posdiv: 2, vaging: 0, power: 1185",
-        "[13] freq: 642000, volt: 64375, vsram: 75000, posdiv: 2, vaging: 0, power: 1141",
-        "[14] freq: 616000, volt: 64375, vsram: 75000, posdiv: 2, vaging: 0, power: 1096",
-        "[15] freq: 590000, volt: 63750, vsram: 75000, posdiv: 2, vaging: 0, power: 1052",
-        "[16] freq: 572000, volt: 63125, vsram: 75000, posdiv: 2, vaging: 0, power: 999",
-        "[17] freq: 555000, volt: 62500, vsram: 75000, posdiv: 2, vaging: 0, power: 948",
-        "[18] freq: 538000, volt: 61875, vsram: 75000, posdiv: 2, vaging: 0, power: 898",
-        "[19] freq: 521000, volt: 61250, vsram: 75000, posdiv: 2, vaging: 0, power: 850",
-        "[20] freq: 504000, volt: 60625, vsram: 75000, posdiv: 2, vaging: 0, power: 804",
-        "[21] freq: 487000, volt: 60000, vsram: 75000, posdiv: 2, vaging: 0, power: 778",
-        "[22] freq: 470000, volt: 59375, vsram: 75000, posdiv: 2, vaging: 0, power: 734",
-        "[23] freq: 453000, volt: 58125, vsram: 75000, posdiv: 2, vaging: 0, power: 674",
-        "[24] freq: 436000, volt: 57500, vsram: 75000, posdiv: 2, vaging: 0, power: 634",
-        "[25] freq: 419000, volt: 56875, vsram: 75000, posdiv: 2, vaging: 0, power: 595",
-        "[26] freq: 402000, volt: 56250, vsram: 75000, posdiv: 2, vaging: 0, power: 572",
-        "[27] freq: 385000, volt: 55625, vsram: 75000, posdiv: 2, vaging: 0, power: 535",
-        "[28] freq: 368000, volt: 55000, vsram: 75000, posdiv: 3, vaging: 0, power: 499",
-        "[29] freq: 351000, volt: 54375, vsram: 75000, posdiv: 3, vaging: 0, power: 465",
-        "[30] freq: 334000, volt: 53750, vsram: 75000, posdiv: 3, vaging: 0, power: 433",
-        "[31] freq: 317000, volt: 52500, vsram: 75000, posdiv: 3, vaging: 0, power: 401",
-        "[32] freq: 304000, volt: 52500, vsram: 75000, posdiv: 3, vaging: 0, power: 381",
-        "[33] freq: 292000, volt: 51875, vsram: 75000, posdiv: 3, vaging: 0, power: 362",
-        "[34] freq: 280000, volt: 51250, vsram: 75000, posdiv: 3, vaging: 0, power: 342",
-        "[35] freq: 268000, volt: 50625, vsram: 75000, posdiv: 3, vaging: 0, power: 315",
-        "[36] freq: 255000, volt: 50625, vsram: 75000, posdiv: 3, vaging: 0, power: 306",
-        "[37] freq: 243000, volt: 50000, vsram: 75000, posdiv: 3, vaging: 0, power: 280",
-        "[38] freq: 231000, volt: 49375, vsram: 75000, posdiv: 3, vaging: 0, power: 263",
-        "[39] freq: 219000, volt: 48750, vsram: 75000, posdiv: 3, vaging: 0, power: 246"
+        "[-1] normal (DVFS enabled; leave free-running except FIXED_PERFORMANCE)"
       ]
     },
     {
@@ -119,17 +80,11 @@
         "9999999",
         "2000000",
         "1900000",
-        "1850000",
         "1800000",
-        "1750000",
         "1700000",
-        "1650000",
         "1600000",
-        "1550000",
         "1500000",
-        "1450000",
         "1400000",
-        "1350000",
         "1300000",
         "1250000",
         "1200000",
@@ -146,9 +101,7 @@
         "650000",
         "600000",
         "550000",
-        "500000",
-        "450000",
-        "400000"
+        "500000"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -160,17 +113,11 @@
         "9999999",
         "2000000",
         "1900000",
-        "1850000",
         "1800000",
-        "1750000",
         "1700000",
-        "1650000",
         "1600000",
-        "1550000",
         "1500000",
-        "1450000",
         "1400000",
-        "1350000",
         "1300000",
         "1250000",
         "1200000",
@@ -187,15 +134,14 @@
         "650000",
         "600000",
         "550000",
-        "500000",
-        "450000",
-        "400000"
+        "500000"
       ],
+      "DefaultIndex": 24,
       "ResetOnInit": true
     },
     {
       "Name": "CPUBigClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu6/cpufreq/scaling_max_freq",
+      "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_max_freq",
       "Values": [
         "9999999",
         "2850000",
@@ -226,17 +172,14 @@
         "800000",
         "700000",
         "600000",
-        "500000",
-        "400000",
-        "300000",
-        "200000"
+        "500000"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
       "Name": "CPUBigClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu6/cpufreq/scaling_min_freq",
+      "Path": "/sys/devices/system/cpu/cpu4/cpufreq/scaling_min_freq",
       "Values": [
         "9999999",
         "2850000",
@@ -267,21 +210,86 @@
         "800000",
         "700000",
         "600000",
-        "500000",
-        "400000",
-        "300000",
-        "200000"
+        "500000"
       ],
+      "DefaultIndex": 29,
       "ResetOnInit": true
     },
     {
-      "Name": "PMQoSCpuDmaLatency",
-      "Path": "/dev/cpu_dma_latency",
+      "Name": "CPUPrimeClusterMaxFreq",
+      "Path": "/sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq",
       "Values": [
-        "51",
-        "0"
+        "9999999",
+        "2850000",
+        "2750000",
+        "2650000",
+        "2550000",
+        "2450000",
+        "2400000",
+        "2350000",
+        "2300000",
+        "2250000",
+        "2200000",
+        "2150000",
+        "2100000",
+        "2050000",
+        "2000000",
+        "1900000",
+        "1800000",
+        "1700000",
+        "1600000",
+        "1500000",
+        "1400000",
+        "1300000",
+        "1200000",
+        "1100000",
+        "1000000",
+        "900000",
+        "800000",
+        "700000",
+        "600000",
+        "500000"
       ],
-      "HoldFd": true
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "CPUPrimeClusterMinFreq",
+      "Path": "/sys/devices/system/cpu/cpu7/cpufreq/scaling_min_freq",
+      "Values": [
+        "9999999",
+        "2850000",
+        "2750000",
+        "2650000",
+        "2550000",
+        "2450000",
+        "2400000",
+        "2350000",
+        "2300000",
+        "2250000",
+        "2200000",
+        "2150000",
+        "2100000",
+        "2050000",
+        "2000000",
+        "1900000",
+        "1800000",
+        "1700000",
+        "1600000",
+        "1500000",
+        "1400000",
+        "1300000",
+        "1200000",
+        "1100000",
+        "1000000",
+        "900000",
+        "800000",
+        "700000",
+        "600000",
+        "500000"
+      ],
+      "DefaultIndex": 29,
+      "ResetOnInit": true
     },
     {
       "Name": "UclampFGMin",
@@ -289,6 +297,7 @@
       "Values": [
         "0",
         "10",
+        "20",
         "30"
       ],
       "DefaultIndex": 0,
@@ -298,9 +307,25 @@
       "Name": "UclampTAMin",
       "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
       "Values": [
+        "0",
         "10",
+        "20",
         "30",
+        "40",
+        "60",
+        "80",
         "100"
+      ],
+      "DefaultIndex": 0,
+      "ResetOnInit": true
+    },
+    {
+      "Name": "UclampTAMax",
+      "Path": "/dev/cpuctl/top-app/cpu.uclamp.max",
+      "Values": [
+        "max",
+        "80",
+        "60"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -341,50 +366,80 @@
     {
       "PowerHint": "INTERACTION",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 58,
-      "Value": "1400000"
+      "Duration": 80,
+      "Value": "1000000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 58,
-      "Value": "1400000"
+      "Duration": 80,
+      "Value": "700000"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "CPUPrimeClusterMinFreq",
+      "Duration": 80,
+      "Value": "700000"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "UclampFGMin",
-      "Duration": 58,
+      "Duration": 80,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "UclampTAMin",
+      "Duration": 80,
       "Value": "10"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 1500,
-      "Value": "9999999"
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 350,
+      "Value": "1400000"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "CPULittleClusterMinFreq",
-      "Duration": 1500,
-      "Value": "9999999"
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 350,
+      "Value": "1800000"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "CPUPrimeClusterMinFreq",
+      "Duration": 350,
+      "Value": "1800000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "MemFreq",
-      "Duration": 1500,
-      "Value": "9999999999"
+      "Duration": 350,
+      "Value": "3200000000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "UclampTAMin",
-      "Duration": 1500,
-      "Value": "100"
+      "Duration": 350,
+      "Value": "40"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
       "Node": "GpuPwrLevel",
       "Duration": 0,
       "Value": "0"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPULittleClusterMaxFreq",
+      "Duration": 0,
+      "Value": "9999999"
+    },
+    {
+      "PowerHint": "FIXED_PERFORMANCE",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "9999999"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
@@ -400,13 +455,13 @@
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPULittleClusterMaxFreq",
+      "Node": "CPUPrimeClusterMaxFreq",
       "Duration": 0,
       "Value": "9999999"
     },
     {
       "PowerHint": "FIXED_PERFORMANCE",
-      "Node": "CPULittleClusterMinFreq",
+      "Node": "CPUPrimeClusterMinFreq",
       "Duration": 0,
       "Value": "9999999"
     },
@@ -430,33 +485,15 @@
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "GpuPwrLevel",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "MemFreq",
-      "Duration": 0,
-      "Value": "6400000000"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "UclampFGMin",
       "Duration": 0,
-      "Value": "30"
+      "Value": "0"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "UclampTAMin",
       "Duration": 0,
-      "Value": "100"
-    },
-    {
-      "PowerHint": "EXPENSIVE_RENDERING",
-      "Node": "PMQoSCpuDmaLatency",
-      "Duration": 0,
-      "Value": "0"
+      "Value": "20"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
@@ -464,10 +501,52 @@
       "Value": "INTERACTION"
     },
     {
-      "PowerHint": "ML_ACC",
-      "Node": "PMQoSCpuDmaLatency",
-      "Duration": 2000,
-      "Value": "51"
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Node": "CPULittleClusterMaxFreq",
+      "Duration": 0,
+      "Value": "1700000"
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Node": "CPUBigClusterMaxFreq",
+      "Duration": 0,
+      "Value": "2150000"
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Node": "CPUPrimeClusterMaxFreq",
+      "Duration": 0,
+      "Value": "2150000"
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Node": "UclampTAMax",
+      "Duration": 0,
+      "Value": "80"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "CPULittleClusterMaxFreq",
+      "Duration": 0,
+      "Value": "1500000"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "CPUBigClusterMaxFreq",
+      "Duration": 0,
+      "Value": "1800000"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "CPUPrimeClusterMaxFreq",
+      "Duration": 0,
+      "Value": "1600000"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Node": "UclampTAMax",
+      "Duration": 0,
+      "Value": "60"
     }
   ]
 }
