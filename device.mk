@@ -384,7 +384,10 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, vendor/oplus/zephyr/zephyr-vendor.mk)
 
 # OPlus Cam
-$(call inherit-product-if-exists, vendor/oplus/camera/opluscamera.mk)
+ifneq ($(wildcard vendor/oplus/camera/opluscamera.mk),)
+PRODUCT_NO_CAMERA := true
+$(call inherit-product, vendor/oplus/camera/opluscamera.mk)
+endif
 
 # Include keys
 -include vendor/lineage-priv/keys/keys.mk
