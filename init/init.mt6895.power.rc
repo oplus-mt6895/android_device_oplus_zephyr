@@ -34,11 +34,13 @@ on init
     write /sys/devices/system/cpu/cpuidle/current_governor teo
 
     # update cpus for cpuset cgroup
-    write /dev/cpuset/foreground/cpus 0-7
-    write /dev/cpuset/foreground_window/cpus 0-7
-    write /dev/cpuset/background/cpus 0-1
-    write /dev/cpuset/system-background/cpus 0-2
     write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/foreground/cpus 0-6
+    write /dev/cpuset/foreground_window/cpus 0-6
+    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/camera-daemon/cpus 0-7
 
     # sched
     write /proc/sys/kernel/sched_migration_cost_ns 250000
@@ -51,8 +53,8 @@ on init
 
     # Set schedutil rate limit for efficiency, big, and prime clusters
     write /sys/devices/system/cpu/cpufreq/policy0/schedutil/rate_limit_us 5000
-    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/rate_limit_us 2000
-    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/rate_limit_us 2000
+    write /sys/devices/system/cpu/cpufreq/policy4/schedutil/rate_limit_us 4000
+    write /sys/devices/system/cpu/cpufreq/policy7/schedutil/rate_limit_us 5000
 
     # disable khugepaged
     write /sys/kernel/mm/transparent_hugepage/enabled "never"
@@ -83,14 +85,14 @@ on post-fs-data
     write /sys/block/dm-5/queue/read_ahead_kb 2048
 
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
-    write /proc/sys/kernel/sched_pelt_multiplier 2
+    write /proc/sys/kernel/sched_pelt_multiplier 1
 
 on boot
     # boot perf. tune
     write /dev/cpuctl/system-background/cpu.uclamp.min 0
     write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
     write /dev/cpuctl/foreground/cpu.uclamp.min 20
-    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 0
     write /dev/cpuctl/foreground_window/cpu.uclamp.min 20
     write /dev/cpuctl/foreground_window/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/top-app/cpu.uclamp.min 20
@@ -144,16 +146,16 @@ on property:sys.boot_completed=1
     
     # system-background
     # cap the max utilisation for system-background tasks to save power.
-    write /dev/cpuctl/system-background/cpu.uclamp.max 60
+    write /dev/cpuctl/system-background/cpu.uclamp.max 50
     write /dev/cpuctl/system-background/cpu.uclamp.min 0
     write /dev/cpuctl/system-background/cpu.uclamp.latency_sensitive 0
     write /dev/cpuctl/system-background/cpu.shares 1024
 
     # foreground
     # cap the max utilisation for foreground tasks to save power.
-    write /dev/cpuctl/foreground/cpu.uclamp.max 80
+    write /dev/cpuctl/foreground/cpu.uclamp.max 70
     write /dev/cpuctl/foreground/cpu.uclamp.min 0
-    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/foreground/cpu.uclamp.latency_sensitive 0
     write /dev/cpuctl/foreground/cpu.shares 10240
 
     # foreground_window
