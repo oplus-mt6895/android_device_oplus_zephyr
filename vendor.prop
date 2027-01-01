@@ -94,7 +94,7 @@ ro.surface_flinger.primary_display_orientation=ORIENTATION_0
 ro.surface_flinger.protected_contents=true
 ro.surface_flinger.set_display_power_timer_ms=1000
 ro.surface_flinger.set_idle_timer_ms=2000
-ro.surface_flinger.set_touch_timer_ms=1000
+ro.surface_flinger.set_touch_timer_ms=200
 ro.surface_flinger.supports_background_blur=1
 ro.surface_flinger.uclamp.min=150
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
@@ -215,7 +215,7 @@ ro.vendor.mediatek.platform=MT6895
 
 # Power
 vendor.powerhal.interaction.min=10
-vendor.powerhal.interaction.max=80
+vendor.powerhal.interaction.max=50
 vendor.powerhal.interaction.offset=0
 
 # Radio
