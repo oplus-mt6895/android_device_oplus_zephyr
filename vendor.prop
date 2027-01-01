@@ -273,7 +273,6 @@ ro.vendor.mtk_world_phone_policy=0
 ro.vendor.num_md_protocol=2
 ro.vendor.radio.max.multisim=dsds
 ro.vendor.sim_me_lock_mode=3
-ro.vendor.vodata_support=1
 telephony.active_modems.max_count=2
 telephony.lteOnCdmaDevice=1
 vendor.connsys.driver.ready=no
@@ -301,7 +300,6 @@ persist.service.adb.enable=1
 persist.adb.nonblocking_ffs=1
 
 # Verity
-ro.apk_verity.mode=2
 
 # Wifi
 ro.vendor.wifi.sap.concurrent.iface=ap1

@@ -1,6 +1,9 @@
 # FUSE
 persist.sys.fuse.passthrough.enable=true
 
+# Verity
+ro.apk_verity.mode=2
+
 # GPS
 ro.oplus.mtk_gps_mpe=1
 
@@ -19,6 +22,7 @@ ro.oplus.radio.osl=1
 ro.oplus.radio.sub_slot_support_sa=0
 ro.vendor.mtk_md3_support=0
 ro.vendor.mtk_mobile_management=0
+ro.vendor.vodata_support=1
 persist.log.tag.RmmOemUrcHandler=S
 persist.log.tag.RILC-OplusAppRadioAIDL=S
 persist.log.tag.RILC-OplusRadioAIDL=S
