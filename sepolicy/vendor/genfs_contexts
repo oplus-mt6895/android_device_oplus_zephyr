@@ -31,6 +31,7 @@ genfscon proc /sys/vm/min_free_kbytes         u:object_r:proc_watermark_boost_fa
 # Oplus
 genfscon proc /oplusVersion    u:object_r:vendor_proc_oplus_version:s0
 genfscon proc /oplus_freqreq_monitor/fqm_enable    u:object_r:vendor_proc_fqm:s0
+genfscon proc /oplus_scheduler/sched_assist        u:object_r:vendor_proc_oplus_sched_assist:s0
 
 # Region
 genfscon proc /devinfo/hw_region_id    u:object_r:vendor_proc_oplus_region:s0

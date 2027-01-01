@@ -1,1 +1,2 @@
 get_prop(rild, system_oplus_project_prop)
+allow netutils_wrapper rild:netlink_netfilter_socket { read write };

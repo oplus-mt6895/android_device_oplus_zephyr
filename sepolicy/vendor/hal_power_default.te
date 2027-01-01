@@ -7,3 +7,5 @@ allow hal_power_default hal_oplus_touch_aidl_service:service_manager find;
 # Display
 allow hal_power_default vendor_proc_display:dir search;
 allow hal_power_default vendor_proc_display:file w_file_perms;
+
+allow hal_power_default cgroup_v2:file r_file_perms;
