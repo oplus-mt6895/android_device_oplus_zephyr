@@ -161,7 +161,8 @@ $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class
 
 PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek \
-    android.hardware.health-service.mediatek-recovery
+    android.hardware.health-service.mediatek-recovery \
+    vendor.lineage.health-service.default
 
 # IMS
 $(call inherit-product, vendor/mediatek/ims/ims.mk)
