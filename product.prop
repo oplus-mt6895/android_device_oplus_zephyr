@@ -4,9 +4,6 @@ bluetooth.device_id.vendor_id=0x0046
 # FUSE
 persist.sys.fuse.passthrough.enable=true
 
-# Verity
-ro.apk_verity.mode=2
-
 # GPS
 ro.oplus.mtk_gps_mpe=1
 

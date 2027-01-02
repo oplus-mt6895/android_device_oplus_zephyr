@@ -299,8 +299,6 @@ persist.sys.usb.config=adb
 persist.service.adb.enable=1
 persist.adb.nonblocking_ffs=1
 
-# Verity
-
 # Wifi
 ro.vendor.wifi.sap.concurrent.iface=ap1
 ro.vendor.wifi.sap.interface=ap0
