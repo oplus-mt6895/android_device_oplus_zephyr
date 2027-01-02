@@ -1,6 +1,9 @@
 # Bluetooth
 bluetooth.device_id.vendor_id=0x0046
 
+# F2FS
+persist.fsck.disable_linear_lookup=on
+
 # FUSE
 persist.sys.fuse.passthrough.enable=true
 
