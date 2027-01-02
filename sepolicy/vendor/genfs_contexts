@@ -48,7 +48,6 @@ genfscon sysfs /devices/platform/11282000.i2c/i2c-12/12-005a/leds/vibrator    u:
 genfscon sysfs /devices/platform/soc/11d04000.i2c/i2c-7/7-005a/leds/vibrator    u:object_r:sysfs_vibrator:s0
 
 # Wakeup
-genfscon sysfs /devices/platform/10001000.consys/wakeup                                                                                   u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11016000.spi6/spi_master/spi6/spi6.0/synaptics_tcm_hbp.0/wakeup                                          u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11d02000.i2c/i2c-3/3-0028/wakeup                                                                         u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11d05000.i2c/i2c-8/8-0036/wakeup                                                                         u:object_r:sysfs_wakeup:s0
@@ -76,13 +75,11 @@ genfscon sysfs /devices/platform/charger/power_supply/ac/wakeup33               
 genfscon sysfs /devices/platform/charger/power_supply/battery/wakeup35                                                                    u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger/power_supply/mtk-mst-div-charger/wakeup42                                                        u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger/power_supply/mtk-slv-div-charger/wakeup43                                                        u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/charger/power_supply/usb/wakeup34                                                                        u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger/power_supply/wireless/wakeup36                                                                   u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger/usb/wakeup                                                                                       u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger/wakeup                                                                                           u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/odm/odm:oplus,track-charge/track/wakeup                                                                  u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11211000.usb1/wakeup                                                                                 u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/1e000000.adspsys/wakeup                                                                              u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/power_supply/mtk-gauge/wakeup50                                                                           u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/power_supply/mtk-gauge/wakeup52                                                                           u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger/power_supply/mtk-slv-div-charger/wakeup46                                  u:object_r:sysfs_wakeup:s0
@@ -97,18 +94,13 @@ genfscon sysfs /devices/platform/1c804000.spmi/spmi-0/0-07/wakeup               
 genfscon sysfs /devices/platform/1c804000.spmi/spmi-0/0-09/mt6685-rtc/rtc/rtc0/alarmtimer.0.auto/wakeup    u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11012000.spi2/spi_master/spi2/spi2.0/wakeup                           u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1e980000.gce/wakeup                                                    u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/1f800000.mmlsys_config/wakeup                                          u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:auxadc/wakeup        u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:tcpc/wakeup          u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1c804000.spmi/spmi-0/0-04/wakeup                                           u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1e990000.gce/wakeup                                                    u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-3/3-0028/wakeup                                      u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:adc/wakeup           u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1c804000.spmi/spmi-0/0-09/mt6685-rtc/wakeup                               u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:mtk_gauge/power_supply/mtk-battery/wakeup51 u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11d01000.i2c/i2c-2/2-001a/wakeup                                               u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger/power_supply/ac/wakeup37                                                   u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/wakeup                                               u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11d05000.i2c/i2c-8/8-0010/wakeup                                               u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/charger/power_supply/battery/wakeup39                                              u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1c804000.spmi/spmi-0/0-06/wakeup                                           u:object_r:sysfs_wakeup:s0
